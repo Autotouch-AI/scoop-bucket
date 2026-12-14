@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "description": "Command-line interface for the Autotouch AI REST API",
+    "homepage": "https://www.autotouch.ai",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Autotouch-AI/autotouch-go/releases/download/v0.2.0/autotouch_0.2.0_windows_amd64.zip",
+            "hash": "42424a4cbd136941ee06518a3ffe948ce7e8f572844a2a0ea7162c5ee0bba7ec"
+        },
+        "arm64": {
+            "url": "https://github.com/Autotouch-AI/autotouch-go/releases/download/v0.2.0/autotouch_0.2.0_windows_arm64.zip",
+            "hash": "a0335b973de967308232ed1c029f27707abc8683b6894ed54a2301d0279fabb8"
+        }
+    },
+    "bin": "autotouch.exe",
+    "checkver": {
+        "github": "https://github.com/Autotouch-AI/autotouch-go"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Autotouch-AI/autotouch-go/releases/download/v$version/autotouch_$version_windows_amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/Autotouch-AI/autotouch-go/releases/download/v$version/autotouch_$version_windows_arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/checksums.txt"
+        }
+    }
+}

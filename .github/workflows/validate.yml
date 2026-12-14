@@ -1,0 +1,36 @@
+name: Validate Manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Validate Scoop manifest JSON and checksums
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON and verify artifact hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, urllib.request
+
+          with open("bucket/autotouch.json") as f:
+              manifest = json.load(f)
+
+          for field in ("version", "description", "homepage", "license", "architecture", "bin"):
+              assert field in manifest, f"Missing required field: {field}"
+
+          for arch, cfg in manifest["architecture"].items():
+              url = cfg["url"]
+              expected = cfg["hash"].lower()
+              with urllib.request.urlopen(url, timeout=60) as resp:
+                  assert resp.status == 200, f"{arch}: HTTP {resp.status}"
+                  digest = hashlib.sha256(resp.read()).hexdigest()
+              assert digest == expected, f"{arch}: hash mismatch {digest} != {expected}"
+              print(f"Verified {arch}: {url} ({digest})")
+          PY
